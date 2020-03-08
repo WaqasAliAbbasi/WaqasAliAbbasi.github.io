@@ -7,11 +7,13 @@ import { graphql } from "gatsby";
 interface ProjectData {
   title: string;
   path: string;
+  description: string;
 }
-const Project: React.FC<ProjectData> = ({ title, path }) => (
+const Project: React.FC<ProjectData> = ({ title, path, description }) => (
   <Box>
     <InternalLink to={path}>
       <Text>{title}</Text>
+      <Text>{description}</Text>
     </InternalLink>
   </Box>
 );
@@ -27,8 +29,13 @@ const Projects: React.FC<any> = ({
   return (
     <Layout>
       <SEO title="Projects" />
-      {projects.map(({ path, title }, key) => (
-        <Project key={key} title={title} path={path} />
+      {projects.map(({ path, title, description }, key) => (
+        <Project
+          key={key}
+          title={title}
+          path={path}
+          description={description}
+        />
       ))}
     </Layout>
   );
@@ -37,6 +44,7 @@ const Projects: React.FC<any> = ({
 export const projectsQuery = graphql`
   query {
     allMarkdownRemark(
+      filter: { fileAbsolutePath: { regex: "/src/projects/" } }
       sort: { order: DESC, fields: [frontmatter___date] }
       limit: 1000
     ) {
@@ -45,6 +53,7 @@ export const projectsQuery = graphql`
           frontmatter {
             path
             title
+            description
           }
         }
       }
