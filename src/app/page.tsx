@@ -2,9 +2,9 @@ import { Panel } from "@/components/Panel";
 import { Divider } from "@/components/Divider";
 
 import BriefcaseIcon from "@heroicons/react/24/solid/BriefcaseIcon";
-import EnvelopeIcon from "@heroicons/react/24/solid/EnvelopeIcon";
 import CodeBracketIcon from "@heroicons/react/24/solid/CodeBracketIcon";
 
+import { EmailLink } from "@/components/EmailLink";
 import { SocialLink } from "@/components/SocialLink";
 import React from "react";
 import { Metadata } from "next";
@@ -41,11 +41,7 @@ export default function Page() {
       <section>
         <h1 className="font-semibold">Get In Touch</h1>
         <div className="mt-1 flex flex-row flex-wrap gap-x-6 gap-y-2 justify-between">
-          <SocialLink
-            icon={EnvelopeIcon}
-            text="Email"
-            url="mailto:waqas.abbasi@outlook.com"
-          />
+          <EmailLink text="Email" />
           <SocialLink
             icon={BriefcaseIcon}
             text="LinkedIn"
