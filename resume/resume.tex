@@ -9,8 +9,15 @@
 % License : MIT
 %------------------------
 
-\documentclass[letterpaper,11pt]{article}
+% Paper size: A4 by default (Hong Kong, UK, Europe). A resume for a US-based role
+% (where the office is, not where the company is headquartered) sets \newcommand{\resumepaper}{letterpaper} before \input-ing this preamble.
+\providecommand{\resumepaper}{a4paper}
+\documentclass[\resumepaper,11pt]{article}
 
+% Latin Modern in T1: outline (Type 1) fonts for every glyph, including the TS1
+% symbols (\$, \textbullet) that plain Computer Modern only has as bitmaps
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
@@ -21,6 +28,8 @@
 % Link colour: dark enough to stay legible in greyscale print, blue enough to read as a link
 \definecolor{linkblue}{HTML}{1A4D8F}
 \usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,citecolor=linkblue]{hyperref}
+% Document metadata: ATS and PDF viewers read the title and author from here
+\hypersetup{pdftitle={Waqas Ali - Resume},pdfauthor={Waqas Ali},pdflang={en}}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -55,9 +64,10 @@
 
 %-------------------------
 % Custom commands
+% A little air between items, so each reads as its own block
 \newcommand{\resumeItem}[2]{
   \item\small{
-    \textbf{#1:}{ #2 \vspace{-2pt}}
+    \textbf{#1:}{ #2 \vspace{2pt}}
   }
 }
 
@@ -93,8 +103,12 @@
     \end{tabular*}\vspace{-5pt}
 }
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+% One-liners (skills) stay tight: cancel the air \resumeItem adds
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-8pt}}
 
+% Math bullet (Type 1 font, maps to U+2022): the default \textbullet comes from a
+% bitmap TS1 font with no Unicode mapping, so parsers read it as garbage
+\renewcommand{\labelitemi}{$\bullet$}
 \renewcommand{\labelitemii}{$\circ$}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
@@ -140,13 +154,7 @@ Software engineer and tech lead working on data infrastructure and distributed s
   \resumeSubHeadingListStart
     \resumeEducationSubheading
       {The University of Hong Kong}{}
-      {Bachelor of Engineering in Computer Science (Minor in Cognitive Science)}{3.51/4.30 GPA}{Full Scholarship}{Sept. 2016 -- May 2020}
-  \resumeSubHeadingListEnd
-
-\section{Projects}
-  \resumeSubHeadingListStart
-    \resumeSubItem{\href{https://studentbase.app}{studentbase.app}}
-      {Developed a platform for high school students used by 25,000 unique users every month. Implemented features such as content upload, moderation, comments, upvotes, past paper solving, and mistake tracking. Seed-funded with HK\$100,000 by Hong Kong Science Park; led four part-time engineers and an intern. Leveraged React, Next.js, TypeScript, Node.js, GraphQL, Prisma, PostgreSQL, Redis, Prometheus, GitHub Actions for CI/CD while utilizing Terraform for provisioning/configuration of DNS, Certificates, Virtual Machines, S3, and CDN.}
+      {Bachelor of Engineering in Computer Science (Minor in Cognitive Science)}{}{Full Scholarship}{Sept. 2016 -- May 2020}
   \resumeSubHeadingListEnd
 
 \section{Open Source Contributions}
