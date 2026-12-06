@@ -8,7 +8,7 @@ export const metadata: ProjectMetaData = {
   image: Cover,
   date: new Date("2026-12-02T12:00:00.000+08:00"),
   description:
-    "My iCloud Mail as an MCP server for Claude: search, read and draft, but never send or delete.",
+    "An MCP server for my iCloud Mail. Claude can search, read and draft, but it can't send or delete.",
 };
 
 export default function Page() {

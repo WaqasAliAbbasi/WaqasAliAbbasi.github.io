@@ -8,7 +8,7 @@ export const metadata: ProjectMetaData = {
   image: Today,
   date: new Date("2026-09-05T12:00:00.000+08:00"),
   description:
-    "A piano practice companion that teaches a piece chunk by chunk and plans each day around the last lesson.",
+    "A piano practice app that teaches a piece chunk by chunk and plans each day around my last lesson.",
 };
 
 export default function Page() {

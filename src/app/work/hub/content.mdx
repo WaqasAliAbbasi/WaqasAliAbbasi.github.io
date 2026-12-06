@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Cover from "./cover.png";
 
-One small server that hosts every side project I run: [woodshed](/work/woodshed), [life](/work/life), [mailbox](/work/mailbox) and a few off-the-shelf apps. The operating system is declared in the repo and the box applies it by itself. Each app lives in its own repo and ships through a single locked deploy door, so adding a project is an entry in hub and a manifest in the app, with no DNS change, no certificate step and no SSH key stored in CI.
+One small server that runs all my side projects: [woodshed](/work/woodshed), [life](/work/life), [mailbox](/work/mailbox) and a few off-the-shelf apps. The operating system is defined in the repo, and the server applies it to itself. Each app has its own repo and deploys through a single locked-down entry point I call the deploy door. Adding a project means adding an entry to hub and a manifest to the app. I don't have to change DNS, set up certificates or store an SSH key in CI.
 
-{/* TODO(content): why I built it, in my own words. Not stated anywhere on the site yet. */}
+Before hub, I was paying for a DigitalOcean server for StudentBase, a platform to share study resources, and it was annoying to maintain. The box was getting old. Its certificates were renewed by a GitHub CI pipeline that would randomly time out, and then I had to run it manually from my own machine. To run Terraform I had to keep all its secrets and the private SSH keys around. I also wasn't confident in the backups, or that the Docker Compose setup still worked, or whether Postgres needed an upgrade. I wanted to deploy new side projects without adding to the bill, so I replaced the StudentBase server with hub. I pay about the same as before and can keep adding projects.
 
 <Image
   src={Cover}
@@ -17,19 +17,19 @@ One small server that hosts every side project I run: [woodshed](/work/woodshed)
 
 ## How it works
 
-- **Declared OS.** NixOS on a Hetzner VM, defined in a flake. [comin](https://github.com/nlewo/comin) pulls `main` every minute and only deploys fast-forwards of commits signed by my key, so an old commit can't roll the box back.
-- **A deploy door instead of deploy keys.** App CI proves which repo it is with GitHub's OIDC token ([opkssh](https://github.com/openpubkey/opkssh)), and that login can run exactly one command: deploy its own app. Apps send a manifest that can only say safe things (images, environment, state under `./data`, routes to their own hostnames), and the door writes the compose file and routes from it. There's no way to ask for a privileged container, a host namespace or the Docker socket.
-- **Wildcard DNS.** `*.waqasali.dev` points at IPs that outlive the server, and Traefik gets a Let's Encrypt certificate per host, so a new subdomain works the moment an app names it.
-- **Secrets stay encrypted** in each repo (sops + age) and are only decrypted on the box at deploy time. A compromised app repo can't read or deploy another app's.
-- **Hourly backups** of every app's data with restic, with consistent copies of Postgres and SQLite first. A fresh box restores its data and redeploys every app by itself, with no clicks.
+- **NixOS.** The server is a Hetzner VM running NixOS, defined in a flake. [comin](https://github.com/nlewo/comin) pulls `main` every minute and only deploys commits signed by my key that fast-forward the current one, so an old commit can't roll the server back.
+- **The deploy door.** There are no deploy keys. An app's CI logs in with GitHub's OIDC token through [opkssh](https://github.com/openpubkey/opkssh), which proves which repo it's coming from, and that login is only allowed to run one command, which deploys that app. Apps send a manifest instead of a compose file, and it can only describe images, environment variables, state under `./data` and routes to the app's own hostnames. The door generates the compose file and routes from the manifest, so an app has no way to ask for a privileged container, a host namespace or the Docker socket.
+- **Wildcard DNS.** `*.waqasali.dev` points at IP addresses that stay the same even if the server is rebuilt, and Traefik gets a Let's Encrypt certificate for each host, so a new subdomain works as soon as an app uses it.
+- **Encrypted secrets.** Each repo keeps its secrets encrypted with sops and age, and they're only decrypted on the server at deploy time. If one app's repo is compromised, it can't read another app's secrets or deploy another app.
+- **Hourly backups.** restic backs up every app's data each hour, after taking consistent copies of any Postgres and SQLite databases. A new server restores the data and redeploys every app by itself, without me doing anything.
 
 ## warden
 
-The apps on hub share one sign-in: warden, a small OAuth 2.1 authorization server written in Rust. Claude connects to an app's MCP endpoint, is sent to warden, and approves with a passkey; the app's own web page signs in the same way. The apps keep no passwords, sessions or OAuth state, and verify warden's tokens offline.
+All the apps on hub share one sign-in, warden, a small OAuth 2.1 authorization server I wrote in Rust. When Claude connects to an app's MCP endpoint, it's sent to warden, and I approve it with a passkey. The app's own web page signs in the same way. The apps don't keep passwords, sessions or OAuth state, and they verify warden's tokens offline.
 
-- **Approving is signing in.** No passwords: "Approve" is a passkey check bound to that one request, and an approval page only works in the browser that opened it.
-- **Narrow tokens.** Short-lived EdDSA JWTs scoped to a single app, PKCE on every code, and redirects only to Claude or the app itself.
-- **Rotating refresh tokens.** A refresh token presented twice means it was copied, so the whole grant is revoked.
+- **Passkeys, no passwords.** The Approve button is a passkey check tied to that one request, and an approval page only works in the browser that opened it.
+- **Narrow tokens.** Tokens are short-lived EdDSA JWTs scoped to a single app. Every authorization code uses PKCE, and warden only redirects to Claude or the app itself.
+- **Rotating refresh tokens.** Each refresh token can only be used once. If one is used twice, it must have been copied, so warden revokes the whole grant.
 
 ## Technical Details
 

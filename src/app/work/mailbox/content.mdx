@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Cover from "./cover.png";
 
-My iCloud Mail as an MCP server for Claude. It can list folders, search, read messages and their attachments, save drafts, move and flag. It can't send mail and can't permanently delete anything.
+An MCP server that lets Claude use my iCloud Mail. It can list folders, search, read messages and attachments, save drafts, and move or flag messages. It can't send mail or permanently delete anything.
 
-{/* TODO(content): why I built it, in my own words. Not stated anywhere on the site yet. */}
+I wanted to use Claude with my email, mostly to search it and go through my inbox. Claude doesn't support iCloud Mail natively, and I wanted an MCP server I could trust with my email, so I built my own.
 
 <Image
   src={Cover}
@@ -16,16 +16,16 @@ My iCloud Mail as an MCP server for Claude. It can list folders, search, read me
 
 ## Why it's built this way
 
-- **No sending, no delete.** Email is untrusted input, so a prompt injection hidden in one can at worst leave a draft for me to review, or move a message to Trash, which iCloud keeps for 30 days.
-- **Reading changes nothing.** Folders open read-only and bodies are fetched without marking them read.
-- **Hidden text is stripped.** HTML is reduced to plain text without link targets, and text a reader would never see (hidden, zero-size, off-screen) is dropped, since that's where instructions aimed at an AI usually hide.
-- **Attachments are read safely.** Images, PDFs, Word, Excel and PowerPoint files become something Claude can read, with limits against decompression bombs, and PDFs parsed in a separate, time- and memory-capped process.
-- **Stateless.** No database and no sessions: each call opens its own IMAP connection and logs out.
-- **Replies read like Mail's.** Drafts thread, quote and address the way Apple Mail's Reply does.
+- **No sending or deleting.** Anyone can email me, so I treat every email as untrusted. If one contains a prompt injection, the worst it can do is leave a draft for me to review, or move a message to Trash, which iCloud keeps for 30 days.
+- **Reading doesn't change anything.** Folders are opened read-only, and messages are fetched without marking them as read.
+- **Hidden text is removed.** HTML is converted to plain text without link URLs. Text a person wouldn't see, like hidden, zero-size or off-screen text, is dropped, because that's usually where instructions meant for an AI are hidden.
+- **Attachments are handled carefully.** Images, PDFs, and Word, Excel and PowerPoint files are converted into something Claude can read. There are limits to protect against decompression bombs, and PDFs are parsed in a separate process with time and memory limits.
+- **Stateless.** There's no database and no sessions. Each call opens its own IMAP connection and logs out when it's done.
+- **Replies look like they came from Mail.** Drafts are threaded, quoted and addressed the same way Apple Mail's Reply does it.
 
 ## Technical Details
 
 - Go, IMAP against iCloud
 - MCP server for Claude, signed in with a passkey through [warden](/work/hub)
-- Tested against real-world mail that a straightforward parser gets wrong
+- Tested against real emails that trip up a simple parser
 - Deployed on [hub](/work/hub)
