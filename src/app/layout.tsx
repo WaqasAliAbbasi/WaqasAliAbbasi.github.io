@@ -6,8 +6,7 @@ import { Providers } from "./providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ClientScripts } from "./clientscripts";
-import portrait from "@/assets/portrait.jpg";
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { OPEN_GRAPH, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,11 +17,7 @@ export const metadata: Metadata = {
     default: "Waqas Ali",
   },
   description: SITE_DESCRIPTION,
-  openGraph: {
-    images: [
-      { url: portrait.src, width: portrait.width, height: portrait.height },
-    ],
-  },
+  openGraph: OPEN_GRAPH,
   alternates: {
     types: {
       "application/rss+xml": "/rss.xml",

@@ -8,18 +8,16 @@ import { EmailLink } from "@/components/EmailLink";
 import { SocialLink } from "@/components/SocialLink";
 import React from "react";
 import { Metadata } from "next";
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { OPEN_GRAPH, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home | Waqas Ali",
   description: SITE_DESCRIPTION,
   openGraph: {
+    ...OPEN_GRAPH,
     title: "Home | Waqas Ali",
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    siteName: "Waqas Ali",
-    locale: "en_US",
-    type: "website",
   },
 };
 

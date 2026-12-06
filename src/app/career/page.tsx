@@ -9,7 +9,7 @@ import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { career } from "@/content/career";
 import { CareerEntry, EntryKind } from "@/types/content";
 import { brandColor } from "@/lib/brand";
-import { SITE_URL } from "@/lib/site";
+import { OPEN_GRAPH, SITE_URL } from "@/lib/site";
 import { formatPeriod, thisMonth } from "@/lib/month";
 import { stackLink } from "@/lib/stackLinks";
 
@@ -24,12 +24,10 @@ export const metadata: Metadata = {
   title: "Career",
   description,
   openGraph: {
+    ...OPEN_GRAPH,
     title: "Career | Waqas Ali",
     url: `${SITE_URL}/career`,
     description,
-    siteName: "Waqas Ali",
-    locale: "en_US",
-    type: "website",
   },
 };
 
