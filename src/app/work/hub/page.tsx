@@ -6,7 +6,7 @@ import Cover from "./cover.png";
 export const metadata: ProjectMetaData = {
   title: "hub",
   image: Cover,
-  date: new Date("2025-03-30T12:00:00.000+08:00"),
+  date: new Date("2026-11-27T12:00:00.000+08:00"),
   description:
     "One NixOS server hosting all my side projects, with warden as the single passkey sign-in for them.",
 };
