@@ -1,0 +1,36 @@
+import Image from "next/image";
+import Cover from "./cover.png";
+
+[geni](https://github.com/zero-one-group/geni) is a Clojure dataframe library that runs on Apache Spark. I contributed support for nested Clojure data to `g/->dataset`, its function for turning Clojure data into a Spark DataFrame.
+
+My team used geni a lot, and we needed to turn records with nested maps, or lists of maps, into a DataFrame. geni didn't support that yet. It inferred the wrong schema and Spark threw a `ClassCastException`. I [opened an issue](https://github.com/zero-one-group/geni/issues/335) with a proposed fix, and then implemented it.
+
+<Image
+  src={Cover}
+  alt="Two Clojure records, one with a nested map and a list of maps, become a Spark DataFrame through g/->dataset: the map becomes a struct, the list an array of structs, and the record without a preference gets null."
+/>
+
+## Links
+
+- [#335: Allow structs in g/->dataset](https://github.com/zero-one-group/geni/issues/335)
+- [#336: Allow structs and lists of structs in g/->dataset](https://github.com/zero-one-group/geni/pull/336)
+- [#340: Fix g/->dataset for more than 8 columns](https://github.com/zero-one-group/geni/pull/340)
+
+## What I added
+
+- **Nested data.** `g/->dataset` accepts maps and lists of maps as values, and works recursively, so maps inside maps become nested structs in the DataFrame.
+- **Automatic type inference.** The DataFrame's schema is inferred from the Clojure data, nested parts included.
+- **A fix for my own bug.** My first change mixed up the values in records with more than 8 columns, which I fixed in #340.
+
+## How it works
+
+Spark needs a single schema for each column, but Clojure records don't always have the same keys. One record might be missing a key, or have `nil` where another has a map. My first version took the nested types from the first map it found, so if later maps in a list had different keys, it either failed or put values under the wrong key.
+
+- **One sample per column.** `g/->dataset` goes through every record and keeps the first non-nil value it finds for each nested key. That gives one sample containing every key, and the schema is inferred from it, so a key that only shows up in the last record still gets a type.
+- **Missing keys filled with `nil`.** Each record then gets `nil` for any key it's missing, so every row matches the schema.
+- **Values stay in column order.** Spark rows are positional, so values have to line up with the column names. I had paired each column with its sample using `zipmap`, and Clojure switches to a hash map once a map has more than 8 entries, so the order was lost. #340 fixed that.
+
+## Technical Details
+
+- Clojure, Apache Spark
+- Merged upstream in January 2022
