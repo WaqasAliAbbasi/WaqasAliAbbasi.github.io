@@ -8,15 +8,15 @@ import { EmailLink } from "@/components/EmailLink";
 import { SocialLink } from "@/components/SocialLink";
 import React from "react";
 import { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home | Waqas Ali",
-  description: "Hi, I am Waqas and this is my personal website.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     title: "Home | Waqas Ali",
     url: SITE_URL,
-    description: "Hi, I am Waqas and this is my personal website.",
+    description: SITE_DESCRIPTION,
     siteName: "Waqas Ali",
     locale: "en_US",
     type: "website",
@@ -26,6 +26,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-sm leading-relaxed">
+        I&apos;m a software engineer working on distributed data infrastructure,
+        mostly in Rust and on Kubernetes. I also work on developer experience:
+        the tools and workflows other engineers build with.
+      </p>
+      <Divider />
       <Panel
         subheading="Currently"
         heading="Qube Research & Technologies"
