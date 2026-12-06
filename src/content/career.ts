@@ -34,7 +34,6 @@ import grailDark from "@/assets/logos/grail-dark.png";
 import hku from "@/assets/logos/hku.png";
 import microsoft from "@/assets/logos/microsoft.svg";
 import qrt from "@/assets/logos/qrt.png";
-import studentbase from "@/assets/logos/studentbase.png";
 
 /**
  * simple-icons dropped AWS in v12 under Amazon's brand rules, so its last
@@ -106,30 +105,6 @@ export const career: CareerEntry[] = [
     organisation: "Graduated",
     period: "May 2020",
     emoji: "🎓",
-  },
-  {
-    kind: "venture",
-    organisation: "StudentBase",
-    role: "Founder, Full Stack Engineer",
-    start: "2019-06",
-    end: "2022-03",
-    href: "https://studentbase.app",
-    logo: studentbase,
-    monogram: "SB",
-    highlights: [
-      "A place for high school students to share notes and past papers. Started it at university, ran it for three years, and it still gets about 25,000 unique users a month.",
-      "Hong Kong Science Park seed funded it with HK$100,000. I managed four part time engineers and an intern.",
-      "Kept test coverage near 90%, mostly because I was the one who would be fixing it at 2am otherwise.",
-      "Wound the company down in 2022 and left the platform running as a non profit rather than switch it off.",
-    ],
-    stack: [
-      siNextdotjs,
-      siTypescript,
-      siGraphql,
-      siPrisma,
-      siPostgresql,
-      siTerraform,
-    ],
   },
   {
     kind: "work",
