@@ -1,0 +1,29 @@
+{/* DRAFT, not published: nothing outside src/app is built, so this file is not on the site. */}
+
+{/* TODO(confirm): how to describe my contribution. Everything below comes from the two merged PRs and my resume. */}
+
+{/* TODO(content): why I contributed, in my own words. */}
+
+{/* TODO(content): a cover image; every project on /work has one. */}
+
+{/* To publish: move this file to src/app/work/geni/content.mdx, add a page.tsx like the other projects (title "geni", date 2022-01-10, description, image) and add it to src/content/projects.ts. Suggested description: "Open-source contributions to geni, a Clojure dataframe library on Apache Spark." */}
+
+[geni](https://github.com/zero-one-group/geni) is a Clojure dataframe library that runs on Apache Spark. I contributed support for nested Clojure data to `g/->dataset`, its function for turning Clojure data into a Spark DataFrame.
+
+## Links
+
+- [#336: Allow structs and lists of structs in g/->dataset](https://github.com/zero-one-group/geni/pull/336)
+- [#340: Fix g/->dataset for more than 8 columns](https://github.com/zero-one-group/geni/pull/340)
+
+## What I added
+
+- **Nested data.** `g/->dataset` accepts maps and lists of maps as values, and works recursively, so maps inside maps become nested structs in the DataFrame.
+- **Automatic type inference.** The DataFrame's schema is inferred from the Clojure data, nested parts included.
+- **A fix of my own bug.** My first change lost the order of values once a record had more than 8 columns; #340 fixed it, with a test.
+
+{/* TODO(content): the most interesting design decision. The PRs don't say why it works the way it does. */}
+
+## Technical Details
+
+- Clojure, Apache Spark
+- Merged upstream in January 2022
