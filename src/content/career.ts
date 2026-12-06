@@ -81,10 +81,10 @@ export const career: CareerEntry[] = [
     logoDark: creditSuisseDark,
     monogram: "CS",
     highlights: [
-      "Rebuilt the wealth management analytics platform on ClickHouse, with Prefect moving the data in. One query went from 1m 48s to 3s.",
+      "Helped design and build the wealth management analytics platform on ClickHouse, with Prefect moving the data in. One query went from 1m 48s to 3s.",
       "Added lead tracking on top of it, which picked up 4,500 leads and USD 50M of orders in its first six months.",
       "Ran daily checks across 50,000 instruments for rating changes, maturities and price moves. A million rows, under ten minutes, on Spark and Clojure.",
-      "Took a threaded monolith apart into 25 autoscaling processors on Kubernetes and got twice the throughput out of it.",
+      "Helped design and build the split of a threaded monolith into 25 autoscaling processors on Kubernetes, which got twice the throughput out of it.",
       "Rewrote an unreliable closed-source market data library in Clojure, which cut production errors by 80%.",
     ],
     stack: [
