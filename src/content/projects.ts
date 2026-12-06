@@ -4,10 +4,10 @@ import { metadata as MailboxMetaData } from "@/app/work/mailbox/page";
 import { metadata as WoodshedMetaData } from "@/app/work/woodshed/page";
 import { ProjectMetaData } from "@/types/content";
 
-/** Shown on /work in this order: the ones most worth a visitor's time first. */
+/** Shown on /work newest first, sorted by date here so a new entry can go anywhere. */
 export const projects: Array<{ slug: string; metadata: ProjectMetaData }> = [
   { slug: "hub", metadata: HubMetaData },
-  { slug: "woodshed", metadata: WoodshedMetaData },
   { slug: "life", metadata: LifeMetaData },
   { slug: "mailbox", metadata: MailboxMetaData },
-];
+  { slug: "woodshed", metadata: WoodshedMetaData },
+].sort((a, b) => b.metadata.date.getTime() - a.metadata.date.getTime());
