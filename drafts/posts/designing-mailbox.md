@@ -2,7 +2,10 @@
 
 Draft outline, not published. Source: [mailbox](https://github.com/WaqasAliAbbasi/mailbox) (README, `tools.go`) and the project page at `/work/mailbox`.
 
-TODO(content): why I wanted Claude in my email at all, in my own words. Neither the repo nor the site says.
+## Opening
+
+- I wanted to use Claude with my email, mostly for search and going through my inbox.
+- Claude doesn't support iCloud Mail natively, and I wanted an MCP server I could trust with my email, so I built my own. The rest of the post is about the trust part.
 
 ## 1. The premise: email is untrusted input
 
@@ -52,4 +55,4 @@ TODO(content): why I wanted Claude in my email at all, in my own words. Neither 
 ## 8. Close
 
 - The general lesson: give an agent capabilities whose worst case you can live with, then make the safe path pleasant.
-- TODO(content): what using it day to day has been like, if I want to include it.
+- In practice I mostly use it for search. Someone I know is going through an immigration process I did years ago, and it found the emails from the immigration department for me.

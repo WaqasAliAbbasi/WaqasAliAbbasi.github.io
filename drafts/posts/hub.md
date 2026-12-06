@@ -2,7 +2,13 @@
 
 Draft outline, not published. Sources: [hub](https://github.com/WaqasAliAbbasi/hub) (README, `docs/design.md`), [warden](https://github.com/WaqasAliAbbasi/warden) (README) and the project page at `/work/hub`.
 
-TODO(content): why I consolidated onto one box, and what I ran before, in my own words. Neither the repos nor the site says.
+## Opening: what I ran before
+
+- I'd been paying for a DigitalOcean server for StudentBase for a while, and it was annoying to maintain.
+- The box was getting old. Its certificates were renewed by a GitHub CI pipeline that would randomly time out, and then I had to run it manually from my own machine.
+- To run Terraform I had to keep all its secrets and the private SSH keys around.
+- I wasn't confident in the backups, or that the Docker Compose setup still worked, or whether Postgres needed an upgrade.
+- I wanted to deploy new side projects without adding to the bill, so I replaced the StudentBase server with hub. I pay about the same and can keep adding projects.
 
 ## 1. What hub is
 
@@ -52,4 +58,4 @@ TODO(content): why I consolidated onto one box, and what I ran before, in my own
 
 ## 8. Close
 
-- TODO(content): what it's been like adding a new project since, if I want to include it.
+- It's been amazing. Starting a new project costs almost nothing and feels safe, so I iterate fast, and it's easy to spin one down when I'm done with it.
