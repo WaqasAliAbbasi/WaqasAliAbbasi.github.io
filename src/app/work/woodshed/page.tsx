@@ -4,7 +4,7 @@ import { Project } from "@/components/Project";
 import Today from "./today.png";
 
 export const metadata: ProjectMetaData = {
-  title: "Woodshed",
+  title: "woodshed",
   image: Today,
   date: new Date("2026-09-05T12:00:00.000+08:00"),
   description:
