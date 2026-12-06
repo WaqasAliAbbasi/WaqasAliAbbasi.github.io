@@ -56,7 +56,6 @@ export type CareerEntry = When & {
 export type ProjectMetaData = Metadata & {
   title: string;
   date: Date;
-  highlight?: boolean;
   description: string;
   image: StaticImageData;
 };

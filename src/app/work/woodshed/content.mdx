@@ -1,11 +1,12 @@
 import Image from "next/image";
-import Screenshot from "./woodshed.png";
+import Today from "./today.png";
+import Path from "./path.png";
 
-A browser-based practice companion for piano. Upload a score, pick a few bars, and play along on a real MIDI keyboard: every note is scored for pitch and timing and marked right on the sheet music, so it's clear exactly which notes need work rather than just an overall score.
+A piano practice companion that guides a new piece the way practice goes well: one small chunk at a time, notes first, then with the metronome, then joined to what's already learned. Play along on a real MIDI keyboard and every note is scored for pitch and timing, and each day's practice is planned around what the teacher set at the last lesson.
 
 <Image
-  src={Screenshot}
-  alt="Clementi's Sonatina in C, Op. 36 No. 1 in Woodshed, with the first four bars selected for practice."
+  src={Today}
+  alt="Today's plan in Woodshed: a warm-up, chunk 3 at building tempo with the teacher's focus from the last lesson, a second turn, and ending on a win."
 />
 
 ## Links
@@ -13,18 +14,29 @@ A browser-based practice companion for piano. Upload a score, pick a few bars, a
 - [woodshed.waqasali.dev](https://woodshed.waqasali.dev)
 - [Source on GitHub](https://github.com/WaqasAliAbbasi/woodshed)
 
-## What it does
+## How it teaches
 
-- **Any MusicXML score** (`.musicxml`, `.xml` or `.mxl`) renders as real sheet music.
-- **Two practice modes.** Metronome mode gives a count-in and click track and scores each note's pitch and onset timing. Notes mode has no clock: the passage only moves on once you play the right notes, for working out fingering before adding tempo.
-- **Green, amber, red** after every attempt: right note on time, right note early or late, or missed.
-- **A practice path.** Pieces are split into chunks, each with a coaching status (struggling, progressing, ready), and the Today page plans a session around them.
-- **History over MCP.** Claude can read practice history, streaks and progress, and log practice the app didn't see, such as a lesson, signed in with a passkey through [warden](/work/hub).
+- **Chunks that follow the phrases.** A piece is cut into 2–6 bar chunks on a 4-bar grid, nudged onto phrase endings, and a chunk that repeats an earlier one is learned once.
+- **A ladder per chunk.** Notes mode first, where the music only moves on once you play the right notes, then the metronome at a comfortable tempo, then building tempo up to the target. Each rung has a clear pass mark, and getting stuck offers a smaller step: half the chunk, one hand, or a little slower.
+- **Snowball joins.** Each ready chunk is joined to the ones before it, and the whole piece stays locked until every chunk is ready.
+- **A daily plan, not a backlog.** Today's plan is rebuilt from the current state every time: a warm-up on something just learned, work blocks led by the teacher's focus, and it always ends on a win. Nothing is ever overdue.
+- **Rules, not AI.** Every decision is a pure, tested function of past attempts.
+
+<Image
+  src={Path}
+  alt="A piece's path: chunks 1 and 2 ready in green, chunk 3 in progress, and the whole piece locked until every chunk is ready."
+/>
+
+## Also
+
+- **Green, amber, red** on the sheet music after every attempt: right note on time, right note early or late, or missed.
+- **Lessons and history.** Log a lesson's outcome per piece (finished, keep going with a focus, or new), and see practice grouped by lesson week.
+- **History over MCP.** Claude can read practice history, streaks and progress, and log practice the app didn't see, signed in with a passkey through [warden](/work/hub).
 
 ## Technical Details
 
 - TypeScript, React and Vite, with OpenSheetMusicDisplay for rendering
 - Web MIDI, with the computer keyboard as a fallback where it isn't supported
-- Scoring and coaching logic in plain, unit-tested TypeScript shared by client and server
+- Scoring, path and planning logic in plain, unit-tested TypeScript shared by client and server
 - Express and SQLite backend, MCP server for Claude
 - Deployed on [hub](/work/hub)

@@ -7,7 +7,6 @@ export const metadata: ProjectMetaData = {
   title: "life",
   image: Cover,
   date: new Date("2026-10-18T12:00:00.000+08:00"),
-  highlight: true,
   description:
     "My personal tools behind one MCP server and a small web app, with an e-ink dashboard by the front door.",
 };

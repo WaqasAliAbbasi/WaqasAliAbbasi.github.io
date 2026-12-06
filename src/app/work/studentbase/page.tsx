@@ -7,7 +7,6 @@ export const metadata: ProjectMetaData = {
   title: "StudentBase",
   image: StudentBaseSubjectPage,
   date: new Date("2020-01-11T12:00:00.000+08:00"),
-  highlight: true,
   description: "A community of O and A Level students, tutors and teachers.",
 };
 

@@ -1,15 +1,14 @@
 import { ProjectMetaData } from "@/types/content";
 import Content from "./content.mdx";
 import { Project } from "@/components/Project";
-import Screenshot from "./woodshed.png";
+import Today from "./today.png";
 
 export const metadata: ProjectMetaData = {
   title: "Woodshed",
-  image: Screenshot,
+  image: Today,
   date: new Date("2026-09-05T12:00:00.000+08:00"),
-  highlight: true,
   description:
-    "A piano practice companion: play along on a MIDI keyboard and get note-by-note feedback on the sheet music.",
+    "A piano practice companion that teaches a piece chunk by chunk and plans each day around the last lesson.",
 };
 
 export default function Page() {
