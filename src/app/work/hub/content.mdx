@@ -17,7 +17,7 @@ Before hub, I was paying for a DigitalOcean server for StudentBase, a platform t
 
 ## How it works
 
-- **NixOS.** The server is a Hetzner VM running NixOS, defined in a flake. [comin](https://github.com/nlewo/comin) pulls `main` every minute and only deploys commits signed by my key that fast-forward the current one, so an old commit can't roll the server back.
+- **NixOS.** The server is a Hetzner VM running NixOS, defined in a flake. [comin](https://github.com/nlewo/comin) pulls `main` every minute and only deploys commits signed by my key or by GitHub (for merged pull requests), and only if they fast-forward the current one, so an old commit can't roll the server back.
 - **The deploy door.** There are no deploy keys. An app's CI logs in with GitHub's OIDC token through [opkssh](https://github.com/openpubkey/opkssh), which proves which repo it's coming from, and that login is only allowed to run one command, which deploys that app. Apps send a manifest instead of a compose file, and it can only describe images, environment variables, state under `./data` and routes to the app's own hostnames. The door generates the compose file and routes from the manifest, so an app has no way to ask for a privileged container, a host namespace or the Docker socket.
 - **Wildcard DNS.** `*.waqasali.dev` points at IP addresses that stay the same even if the server is rebuilt, and Traefik gets a Let's Encrypt certificate for each host, so a new subdomain works as soon as an app uses it.
 - **Encrypted secrets.** Each repo keeps its secrets encrypted with sops and age, and they're only decrypted on the server at deploy time. If one app's repo is compromised, it can't read another app's secrets or deploy another app.
